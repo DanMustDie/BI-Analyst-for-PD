@@ -1,0 +1,40 @@
+For your main candidate fact table please provide a data structure (naming, fields, types)
+Candidate source funnel
+Candidate processing velocity
+Dynamics of new candidates
+
+Explain
+How these metrics are calculated conceptually
+Any assumptions you make
+
+1. Naming and metrics definition
+   Table structure:
+- cand_id : ID - candidate ID
+- application_id : ID - the application of the said candidate
+- source_id : STRING - source of the application
+- job_id : ID - the position that he applied to
+- applied_at : DATETIME - time when the application was registered
+- stage: STRING - application stage
+- stage_time : DATETIME - time when the current stage was reached
+- is_current_stage : BOOLEAN - states at which stage the candidate is
+- terminal_stage : BOOLEAN - whether the application processing is finished
+  Candidate source funnel = number of candidates on stage X / total number of candidates
+  Candidate processing velocity = Timestamp from stage X - Timestamp from stage Y (where X > Y)
+  Dynamics of new candidates = number of unique candidates
+  Assumptions: For the candidate source funnel we assume that when the candidate skips several stages, we fill in the history with previous stages. For the velocity we would have to take in mind only business days. For the dynamics of new candidates we measure the pure inflow disregarding the status of an individual candidate.
+
+Dashboard Design
+Describe a Hiring Overview dashboard
+Please include:
+What is the main goal of the dashboard?
+What charts or tables would you include (no mockups required)
+How would you group information (top → bottom or left → right)?
+
+What time filters or dimensions would be important?
+
+2. I would use the "Inverted Pyramid" scheme to represent the dashboard.
+   In the top layer I would place the main metrics: Current active candidates, Candidate acceptance rate and Average processing time of an application
+   The middle layer would consist of a reverse funnel representing the number of candidates on each stage and a heatmap showcasing the average time spent on each stage of the recruitment process.
+   The third layer would show the volume of the new candidates over time, stacked by source_id (to represent which source has the biggest impact), and the top 10 jobs with the highest number of candidates stuck on a certain stage.
+   The important time filters would be applied_at and stage_time with terminal_stage.
+   For the dimensions the most important ones would be the team (which team had the most/least number of recruits), recruiter (to balance workload) and the application source.
